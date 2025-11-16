@@ -11,7 +11,7 @@ Run comprehensive validation checks: architecture compliance, tests, spec alignm
 **Examples**:
 - `/validate` - Validate recent changes only
 - `/validate --scope=full` - Full codebase audit
-- `/validate --slug=PK-2025-10-29-bookmark-folders` - Validate specific feature
+- `/validate --slug=2025-10-29-user-authentication` - Validate specific feature
 
 ---
 
@@ -34,70 +34,8 @@ const projectConfig = {
   phase: "3",  // Validate = Full context (Phase 1+2+3)
 
   paths: {
-    rules: {
-      overview: "docs/rules/OVERVIEW.md",
-      architecture: {
-        frontend: "docs/rules/FE_CLEAN_ARCHITECTURE.md",
-        backend: "docs/rules/BE_CLEAN_ARCHITECTURE.md"
-      }
-    },
-    kb: {
-      business: "docs/kb/{SERVICE}_BUSINESS.md",
-      technical: "docs/kb/{SERVICE}_TECHNICAL.md"
-    },
     specs: "docs/specs/",
     plans: "docs/plans/"
-  },
-
-  codebaseMap: {
-    source: {
-      backend: "api/src/",
-      frontends: ["picko-app/src/", "picko-web/src/", "palace-web/src/", "melon-musk/src/", "blog/src/"]
-    },
-    conventions: {
-      services: "**/application/services/**/*Service.ts",
-      repositories: "**/adapters/outbound/repositories/**/*Repository.ts",
-      controllers: "**/adapters/inbound/controllers/**/*Controller.ts",
-      hooks: "**/adapters/inbound/hooks/use*.{ts,tsx}",
-      components: "**/presentation/components/**/*.tsx",
-      pages: "**/presentation/pages/**/*.tsx"
-    }
-  },
-
-  testCommand: "pnpm run test",
-  typeCheckCommand: "pnpm run type-check",  // CRITICAL: Uses --strict flag to catch all type errors
-  buildCommand: "pnpm run build",  // Runs type-check automatically before build
-
-  validationRules: {
-    architecture: {
-      enforceLayerBoundaries: true,
-      allowedDependencies: {
-        presentation: ["adapters", "application", "domain"],
-        adapters: ["application", "domain"],
-        application: ["domain"],
-        domain: []
-      }
-    },
-    mustRules: [
-      "Services MUST be in application/services/",
-      "Repositories MUST be in adapters/outbound/repositories/",
-      "Controllers MUST be in adapters/inbound/controllers/",
-      "Entities MUST be in domain/entities/",
-      "All ports MUST be interfaces"
-    ],
-    mustNotRules: [
-      "Domain MUST NOT depend on any outer layer",
-      "Application MUST NOT depend on adapters",
-      "Presentation MUST NOT import from domain directly (use adapters)",
-      "No circular dependencies allowed"
-    ]
-  },
-
-  serviceMapping: {
-    "PK": ["picko-app", "picko-web"],
-    "MM": ["melon-musk"],
-    "PLC": ["palace-web"],
-    "BLOG": ["blog"]
   }
 }
 ```

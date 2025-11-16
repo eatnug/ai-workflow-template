@@ -2,8 +2,7 @@
 
 **Date**: YYYY-MM-DD
 **Type**: feature | fix | refactor | perf | docs
-**Services**: [SERVICE_ID] (e.g., PK, MM, PL, or PK+MM for cross-service)
-**Scope**: picko-app | picko-web | melon-musk | palace-web | api
+**Scope**: [Affected areas/modules]
 **Related**: docs/specs/[slug].md
 
 > **Writing Style**: Be concise. Only essential changes. Use bullet points. Avoid verbosity.

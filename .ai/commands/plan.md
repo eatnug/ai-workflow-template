@@ -8,7 +8,7 @@ Create technical implementation plan with task breakdown, use cases for TDD, and
 
 **Usage**: `/plan <slug>`
 
-**Example**: `/plan PK-2025-10-29-bookmark-folders`
+**Example**: `/plan 2025-10-29-user-authentication`
 
 ---
 
@@ -29,26 +29,22 @@ Create a technical implementation plan from specification, breaking it down into
 **If TINY** (1-3 files, < 5min): Suggest using /quick workflow instead of full planning.
 
 ### 2. Question Technical Decisions (User in the Loop)
-**IMPORTANT**: Ask the user about:
+**CRITICAL**: ALWAYS use the native AskUserQuestion tool (or equivalent for your CLI) when you encounter:
 - Architecture patterns to use (which pattern fits best?)
 - Library/framework choices (existing vs new?)
 - Data structure designs (how to model this?)
 - API design decisions (REST shape, GraphQL schema?)
 - Testing strategies (unit vs integration focus?)
 
-Use AskUserQuestion when multiple valid approaches exist.
+**DO NOT** ask questions via plain text responses. Use the question tool to ensure proper user interaction.
 
 ### 3. Validate Architecture (Skills)
 Before creating plan, ensure:
-- You understand FE/BE architecture rules completely
-- You know layer boundaries and MUST/MUST NOT rules
-- You've identified which layers will be affected
+- You understand the project architecture rules
+- You've identified which areas/modules will be affected
 - The approach complies with architecture
 
-Use skills:
-- `architecture-guard` - Validate layer placement
-- `codebase-conventions` - Find existing patterns
-- `docs-conventions` - Load Phase 1+2 context
+If available, use skills to validate architectural compliance and find existing patterns.
 
 ### 4. Present Technical Design (Approval Gate)
 Show the user:
@@ -84,7 +80,7 @@ Use templates:
 
 ### 6. Update Knowledge Base (Optional)
 If plan reveals new patterns or technical decisions:
-- Update docs/kb/{SERVICE}_TECHNICAL.md
+- Update project technical documentation
 - Document why certain approaches were chosen
 - Build on cumulative knowledge
 
@@ -107,17 +103,6 @@ const projectConfig = {
 
   // Paths
   paths: {
-    rules: {
-      overview: "docs/rules/OVERVIEW.md",
-      architecture: {
-        frontend: "docs/rules/FE_CLEAN_ARCHITECTURE.md",
-        backend: "docs/rules/BE_CLEAN_ARCHITECTURE.md"
-      }
-    },
-    kb: {
-      business: "docs/kb/{SERVICE}_BUSINESS.md",
-      technical: "docs/kb/{SERVICE}_TECHNICAL.md"
-    },
     specs: "docs/specs/",
     templates: {
       mainPlan: "../templates/plans/main-template.md",
@@ -126,30 +111,6 @@ const projectConfig = {
     output: {
       plans: "docs/plans/"  // Creates: docs/plans/{slug}/main.md + task-*.md
     }
-  },
-
-  // Codebase mapping
-  codebaseMap: {
-    source: {
-      backend: "api/src/",
-      frontends: ["picko-app/src/", "picko-web/src/", "palace-web/src/", "melon-musk/src/", "blog/src/"]
-    },
-    conventions: {
-      services: "**/application/services/**/*Service.ts",
-      repositories: "**/adapters/outbound/repositories/**/*Repository.ts",
-      controllers: "**/adapters/inbound/controllers/**/*Controller.ts",
-      hooks: "**/adapters/inbound/hooks/use*.{ts,tsx}",
-      components: "**/presentation/components/**/*.tsx",
-      pages: "**/presentation/pages/**/*.tsx"
-    }
-  },
-
-  // Service mapping
-  serviceMapping: {
-    "PK": ["picko-app", "picko-web"],
-    "MM": ["melon-musk"],
-    "PLC": ["palace-web"],
-    "BLOG": ["blog"]
   }
 }
 ```

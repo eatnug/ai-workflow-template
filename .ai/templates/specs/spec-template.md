@@ -3,8 +3,7 @@
 **Date**: YYYY-MM-DD
 **Author**: [Your Name]
 **Status**: Draft | Approved | Implemented
-**Services**: [SERVICE_ID] (e.g., PK, MM, PL, or PK+MM for cross-service)
-**Slug**: [SERVICE_ID]-YYYY-MM-DD-[feature-name]
+**Slug**: YYYY-MM-DD-[feature-name]
 
 > **Writing Style**: Be concise. Only essential information. Use bullet points. Avoid verbosity.
 

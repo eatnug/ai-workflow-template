@@ -67,7 +67,7 @@ Glob "**/application/services/**/*.ts"
 Example:
 ```bash
 # First: Preview matches
-Grep "BookmarkService" --type ts --output_mode files_with_matches --head_limit 10
+Grep "UserService" --type ts --output_mode files_with_matches --head_limit 10
 
 # Then: Read specific files
 Read specific/file/path.ts
@@ -115,7 +115,7 @@ When finding existing implementations:
 
 **Report with file:line format**:
 ```
-Found in BookmarkService.ts:45
+Found in UserService.ts:45
 Found in FolderRepository.ts:23
 ```
 
@@ -149,7 +149,7 @@ Found in FolderRepository.ts:23
 4. **Ignoring architecture boundaries**
    ```
    # Reading presentation layer when task is backend
-   Read picko-app/src/presentation/components/Something.tsx
+   Read src/presentation/components/Something.tsx
    ```
 
 ---
@@ -160,7 +160,7 @@ Found in FolderRepository.ts:23
 
 1. **Targeted searches**
    ```
-   Grep "BookmarkService" --glob "**/application/services/**/*.ts" --head_limit 5
+   Grep "UserService" --glob "**/application/services/**/*.ts" --head_limit 5
    ```
 
 2. **Layer-aware searching**
@@ -172,13 +172,13 @@ Found in FolderRepository.ts:23
 3. **Progressive refinement**
    ```
    # Step 1: Find files
-   Glob "**/Bookmark*.ts"
+   Glob "**/User*.ts"
 
    # Step 2: Grep for specific pattern in those files
-   Grep "createBookmark" --glob "**/Bookmark*.ts"
+   Grep "createUser" --glob "**/User*.ts"
 
    # Step 3: Read specific file
-   Read api/src/application/services/BookmarkService.ts
+   Read api/src/application/services/UserService.ts
    ```
 
 4. **Context-appropriate depth**
@@ -193,17 +193,17 @@ Found in FolderRepository.ts:23
 ### Finding Existing Features
 
 ```bash
-# What: Find all bookmark-related code
+# What: Find all user-related code
 # How: Start broad, narrow down
 
 # Step 1: Find files
 Glob "**/*[Bb]ookmark*.{ts,tsx}"
 
 # Step 2: Find services
-Grep "class.*BookmarkService" --type ts
+Grep "class.*UserService" --type ts
 
 # Step 3: Read service
-Read api/src/application/services/BookmarkService.ts --limit 50
+Read api/src/application/services/UserService.ts --limit 50
 ```
 
 ### Extracting Patterns
@@ -213,10 +213,10 @@ Read api/src/application/services/BookmarkService.ts --limit 50
 # How: Find pattern, extract structure
 
 # Step 1: Find service
-Grep "class BookmarkService" --type ts -n
+Grep "class UserService" --type ts -n
 
 # Step 2: Read constructor only (where dependencies injected)
-Read api/src/application/services/BookmarkService.ts --offset 15 --limit 10
+Read api/src/application/services/UserService.ts --offset 15 --limit 10
 
 # Step 3: Note pattern
 # "Services depend on Ports via @Inject(SYMBOL)"

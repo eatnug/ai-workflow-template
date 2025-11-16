@@ -16,8 +16,8 @@ description: Guides documentation reading and context extraction. Enforces snaps
 ### Phase 1: Business Understanding
 
 **Load ONLY**:
-- `docs/rules/OVERVIEW.md` - Repository structure, all services
-- `docs/kb/{SERVICE}_BUSINESS.md` - Business logic for relevant service(s)
+- `docs/rules/OVERVIEW.md` - Repository structure overview
+- `docs/kb/BUSINESS.md` - Business logic for relevant service(s)
 
 **DO NOT load**:
 - Technical architecture docs (Phase 3)
@@ -32,7 +32,7 @@ description: Guides documentation reading and context extraction. Enforces snaps
 
 **Load Phase 1 + Phase 2**:
 - `docs/rules/OVERVIEW.md`
-- `docs/kb/{SERVICE}_BUSINESS.md`
+- `docs/kb/BUSINESS.md`
 - `docs/specs/{slug}.md` - Requirements
 - `docs/plans/{slug}.md` - Technical design (if reading plans)
 
@@ -48,12 +48,12 @@ description: Guides documentation reading and context extraction. Enforces snaps
 
 **Load Phase 1 + 2 + 3**:
 - `docs/rules/OVERVIEW.md`
-- `docs/kb/{SERVICE}_BUSINESS.md`
+- `docs/kb/BUSINESS.md`
 - `docs/specs/{slug}.md`
 - `docs/plans/{slug}.md`
 - `docs/rules/FE_CLEAN_ARCHITECTURE.md` (if frontend work)
 - `docs/rules/BE_CLEAN_ARCHITECTURE.md` (if backend work)
-- `docs/kb/{SERVICE}_TECHNICAL.md` (if exists)
+- `docs/kb/TECHNICAL.md` (if exists)
 
 **Use case**: Implement phase - write code following architecture
 
@@ -64,7 +64,7 @@ description: Guides documentation reading and context extraction. Enforces snaps
 ### Before Writing Spec
 
 1. Read `OVERVIEW.md` for repository context
-2. Read relevant `{SERVICE}_BUSINESS.md`
+2. Read relevant `BUSINESS.md`
 3. Grep for existing similar features
 4. Check existing specs for conflicts
 
@@ -95,8 +95,8 @@ description: Guides documentation reading and context extraction. Enforces snaps
 - `docs/rules/BE_CLEAN_ARCHITECTURE.md`
 - `docs/rules/API.md`
 - `docs/rules/INFRASTRUCTURE.md`
-- `docs/kb/{SERVICE}_BUSINESS.md`
-- `docs/kb/{SERVICE}_TECHNICAL.md`
+- `docs/kb/BUSINESS.md`
+- `docs/kb/TECHNICAL.md`
 
 ### ❌ FORBIDDEN in KB Docs
 
@@ -218,7 +218,7 @@ When reading existing docs, check for:
 Location: `docs/specs/.template/spec-template.md`
 
 **Sections to fill**:
-- Title, Service, Date
+- Title, Date
 - Requirements (bullet points)
 - Success criteria
 - Impact analysis
@@ -261,10 +261,10 @@ Location: `docs/changes/.template/changes-template.md`
 **Always load in this order**:
 
 1. **Project structure** (OVERVIEW.md)
-2. **Business context** ({SERVICE}_BUSINESS.md)
+2. **Business context** (BUSINESS.md)
 3. **Task context** (spec.md, plan.md if exist)
 4. **Architecture rules** (FE/BE_CLEAN_ARCHITECTURE.md if Phase 3)
-5. **Technical details** ({SERVICE}_TECHNICAL.md if Phase 3)
+5. **Technical details** (TECHNICAL.md if Phase 3)
 
 **Why this order?**
 - Understand project before diving into specifics

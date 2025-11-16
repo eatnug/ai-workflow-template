@@ -9,9 +9,9 @@ Implement feature task-by-task with TDD (backend), auto-validation, and revision
 **Usage**: `/implement <slug> [task-id] [--all]`
 
 **Examples**:
-- `/implement PLC-2025-11-14-table-rendering` - Interactive mode (asks which task)
-- `/implement PLC-2025-11-14-table-rendering task-3` - Work on specific task
-- `/implement PLC-2025-11-14-table-rendering --all` - Run all pending tasks sequentially
+- `/implement 2025-11-14-user-authentication` - Interactive mode (asks which task)
+- `/implement 2025-11-14-user-authentication task-3` - Work on specific task
+- `/implement 2025-11-14-user-authentication --all` - Run all pending tasks sequentially
 
 ---
 
@@ -44,13 +44,13 @@ Implement feature based on plan, task-by-task with context isolation, auto-valid
 - ✅ New: Load one task (~4K tokens) → laser focus
 
 #### 2b. Ask Implementation Questions (User in the Loop)
-If you encounter during THIS task:
+**CRITICAL**: ALWAYS use the native AskUserQuestion tool (or equivalent for your CLI) when you encounter during THIS task:
 - Component structure decisions (how to organize?)
 - Optimization strategy choices (performance vs simplicity?)
 - Error handling approaches (throw vs return?)
 - Edge case handling (what should happen when...?)
 
-Ask via AskUserQuestion.
+**DO NOT** ask questions via plain text responses. Use the question tool to ensure proper user interaction.
 
 #### 2c. Implement with TDD (Backend) or Manual Testing (Frontend)
 
@@ -74,16 +74,16 @@ Ask via AskUserQuestion.
 - Manual testing (no TDD)
 - Follow component hierarchy
 
-**Use skills during implementation**:
-- `architecture-guard` - Validate layer placement before writing
-- `codebase-conventions` - Follow existing patterns
-- `convention-enforcer` - Check naming, structure
+**Use skills during implementation** (if available):
+- Validate architectural compliance before writing
+- Follow existing patterns
+- Check naming and structural conventions
 
 #### 2d. Auto-Validate (Continuous)
-After implementation, automatically run:
-- `pnpm run type-check` - No type errors
-- `pnpm run test` - All tests passing
-- `pnpm run build` - Build succeeds
+After implementation, automatically run project-specific validation commands:
+- Type checking - No type errors
+- Tests - All tests passing
+- Build - Build succeeds
 - Architecture compliance check
 
 **Fix any issues before proceeding.**
@@ -119,7 +119,7 @@ When user approves:
   - `changes.md` - Summary of what changed
   - `spec.md` - Copy of spec
   - `plan.md` - Copy of plan (main.md)
-- Update KB docs if needed (via `sync-keeper` skill)
+- Update project documentation if needed
 
 ## What NOT to Do
 
@@ -141,17 +141,6 @@ const projectConfig = {
 
   // Paths
   paths: {
-    rules: {
-      overview: "docs/rules/OVERVIEW.md",
-      architecture: {
-        frontend: "docs/rules/FE_CLEAN_ARCHITECTURE.md",
-        backend: "docs/rules/BE_CLEAN_ARCHITECTURE.md"
-      }
-    },
-    kb: {
-      business: "docs/kb/{SERVICE}_BUSINESS.md",
-      technical: "docs/kb/{SERVICE}_TECHNICAL.md"
-    },
     specs: "docs/specs/",
     plans: "docs/plans/{slug}/",  // Multi-file plan structure
     output: {
@@ -159,37 +148,8 @@ const projectConfig = {
     }
   },
 
-  // Codebase mapping
-  codebaseMap: {
-    source: {
-      backend: "api/src/",
-      frontends: ["picko-app/src/", "picko-web/src/", "palace-web/src/", "melon-musk/src/", "blog/src/"]
-    },
-    conventions: {
-      services: "**/application/services/**/*Service.ts",
-      repositories: "**/adapters/outbound/repositories/**/*Repository.ts",
-      controllers: "**/adapters/inbound/controllers/**/*Controller.ts",
-      hooks: "**/adapters/inbound/hooks/use*.{ts,tsx}",
-      components: "**/presentation/components/**/*.tsx",
-      pages: "**/presentation/pages/**/*.tsx"
-    }
-  },
-
-  // Validation commands
-  testCommand: "pnpm run test",
-  typeCheckCommand: "pnpm run type-check",
-  buildCommand: "pnpm run build",
-
   // Execution strategy
-  executionStrategy: "sequential",  // Tasks run in order with immediate integration
-
-  // Service mapping
-  serviceMapping: {
-    "PK": ["picko-app", "picko-web"],
-    "MM": ["melon-musk"],
-    "PLC": ["palace-web"],
-    "BLOG": ["blog"]
-  }
+  executionStrategy: "sequential"  // Tasks run in order with immediate integration
 }
 ```
 

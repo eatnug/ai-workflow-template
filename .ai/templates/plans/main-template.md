@@ -3,7 +3,6 @@
 **Date**: YYYY-MM-DD
 **Spec**: docs/specs/[slug].md
 **Status**: Draft | Approved | In Progress | Completed
-**Services**: [SERVICE_ID] (e.g., PK, MM, PLC, or PK+MM for cross-service)
 
 > **Writing Style**: Be concise. Only essential information. Use bullet points, tables. Avoid verbosity.
 

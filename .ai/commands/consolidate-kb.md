@@ -6,11 +6,10 @@ description: Phase 4: Consolidate changes into KB to update knowledge base
 
 Consolidate event-sourced change records into snapshot KB documents. Merges changes chronologically and updates BUSINESS.md, TECHNICAL.md, and OVERVIEW.md files.
 
-**Usage**: `/consolidate-kb [service-id] [--full]`
+**Usage**: `/consolidate-kb [--full]`
 
 **Examples**:
 - `/consolidate-kb` - Consolidate all new changes (incremental)
-- `/consolidate-kb PK` - Consolidate only Picko changes
 - `/consolidate-kb --full` - Regenerate entire KB from all changes
 
 ---
@@ -36,27 +35,10 @@ Consolidate event-sourced change records into snapshot KB documents. Merges chan
 ```typescript
 const projectConfig = {
   paths: {
-    rules: {
-      overview: "docs/rules/OVERVIEW.md",
-      architecture: {
-        frontend: "docs/rules/FE_CLEAN_ARCHITECTURE.md",
-        backend: "docs/rules/BE_CLEAN_ARCHITECTURE.md"
-      }
-    },
-    kb: {
-      business: "docs/kb/{SERVICE}_BUSINESS.md",
-      technical: "docs/kb/{SERVICE}_TECHNICAL.md"
-    },
+    kb: "docs/kb/",
     output: {
       changes: "docs/changes/"
     }
-  },
-
-  serviceMapping: {
-    "PK": ["picko-app", "picko-web"],
-    "MM": ["melon-musk"],
-    "PLC": ["palace-web"],
-    "BLOG": ["blog"]
   },
 
   consolidatedTimestampFile: ".consolidated"
@@ -72,7 +54,6 @@ Task({
   prompt: `
     Consolidate event-sourced change records into KB documents.
 
-    ${serviceId ? `Service: "${serviceId}"` : "All services"}
     ${fullRebuild ? "Mode: Full rebuild" : "Mode: Incremental (new changes only)"}
 
     Project Config:
@@ -82,13 +63,9 @@ Task({
     1. Read last consolidation timestamp (.consolidated)
     2. Find all change documents since last consolidation
        (or all changes if --full rebuild)
-    3. Group changes by service (PK, MM, PLC, BLOG)
+    3. Group changes by affected areas/modules
     4. Extract business and technical updates from changes
-    5. Update KB documents:
-       - BUSINESS.md (user-facing features, business logic)
-       - TECHNICAL.md (architecture, entities, components)
-       - OVERVIEW.md (high-level project summary)
-       - Architecture docs (if patterns changed)
+    5. Update KB documents in docs/kb/
     6. Resolve conflicts chronologically (later wins)
     7. Update .consolidated timestamp
     8. Generate consolidation report
@@ -107,23 +84,22 @@ Change Logs (Events) → KB Docs (Snapshot)
    └─ Last consolidation: 2025-10-20 10:00:00
 
 2. Find new changes
-   ├─ docs/changes/PK-2025-10-21-folders/CHANGES.md
-   ├─ docs/changes/PK-2025-10-25-sync/CHANGES.md
-   └─ docs/changes/MM-2025-10-27-export/CHANGES.md
+   ├─ docs/changes/2025-10-21-user-folders/CHANGES.md
+   ├─ docs/changes/2025-10-25-real-time-sync/CHANGES.md
+   └─ docs/changes/2025-10-27-data-export/CHANGES.md
 
-3. Group by service
-   ├─ PK: 2 changes
-   └─ MM: 1 change
+3. Group by module
+   ├─ Auth: 1 change
+   └─ Storage: 2 changes
 
 4. Extract updates
    ├─ Business: "Folder organization, Real-time sync"
    └─ Technical: "Folder entity, SyncService, WebSocket"
 
 5. Update KB docs
-   ├─ docs/kb/PK_BUSINESS.md (merged 2 changes)
-   ├─ docs/kb/PICKO_APP_TECHNICAL.md (merged 2 changes)
-   ├─ docs/kb/MM_BUSINESS.md (merged 1 change)
-   └─ docs/rules/OVERVIEW.md (updated project summary)
+   ├─ docs/kb/BUSINESS.md (merged changes)
+   ├─ docs/kb/TECHNICAL.md (merged changes)
+   └─ docs/kb/OVERVIEW.md (updated project summary)
 
 6. Update timestamp
    └─ .consolidated: 2025-10-29 15:30:00
@@ -144,28 +120,15 @@ Change Logs (Events) → KB Docs (Snapshot)
 - Since: 2025-10-20 10:00:00
 - Range: 9 days
 
-🏢 Services Updated: 2
-- PK (Picko): 3 changes
-- MM (Melon Musk): 2 changes
-
-📄 KB Documents Updated: 5 files
-- BUSINESS.md: 2 files
-  ✓ docs/kb/PK_BUSINESS.md
-  ✓ docs/kb/MM_BUSINESS.md
-
-- TECHNICAL.md: 1 file
-  ✓ docs/kb/PICKO_APP_TECHNICAL.md
-
-- Architecture: 1 file
-  ✓ docs/kb/BE_CLEAN_ARCHITECTURE.md
-
-- Overview:
-  ✓ docs/kb/OVERVIEW.md
+📄 KB Documents Updated: 3 files
+- docs/kb/BUSINESS.md
+- docs/kb/TECHNICAL.md
+- docs/kb/OVERVIEW.md
 
 ⚠️  Conflicts Resolved: 1
-- docs/kb/PK_BUSINESS.md
+- docs/kb/BUSINESS.md
   → Folder feature described differently in 2 changes
-  → Resolution: Chronological (later change won: PK-2025-10-25)
+  → Resolution: Chronological (later change won: 2025-10-25)
 
 🕐 Timestamp Updated:
 - .consolidated: 2025-10-29T15:30:00.000Z
@@ -175,35 +138,6 @@ Consolidated 5 changes into KB. All changes merged successfully.
 Next consolidation will process changes after 2025-10-29 15:30:00.
 ```
 
-### Service-Specific Consolidation
-
-```
-╔══════════════════════════════════════════════╗
-║ KB Consolidation Complete (PK only)         ║
-╚══════════════════════════════════════════════╝
-
-📊 Changes Processed: 3
-- Service: PK (Picko)
-- Since: 2025-10-20 10:00:00
-
-📄 KB Documents Updated: 2 files
-- docs/kb/PK_BUSINESS.md
-- docs/kb/PICKO_APP_TECHNICAL.md
-
-🆕 New Features Added:
-- Folder organization
-- Real-time bookmark sync
-- Offline support
-
-🔧 Technical Updates:
-- Added Folder entity
-- Added SyncService
-- Added WebSocket integration
-- Updated BookmarkService
-
-✅ No conflicts
-🕐 Timestamp: 2025-10-29T15:30:00.000Z
-```
 
 ### Full Rebuild
 
@@ -216,19 +150,12 @@ Next consolidation will process changes after 2025-10-29 15:30:00.
 
 📊 Changes Processed: 47
 - All time range
-- All services
+- All modules
 
-🏢 Services Rebuilt: 4
-- PK (Picko): 25 changes
-- MM (Melon Musk): 12 changes
-- PLC (Palace): 8 changes
-- BLOG: 2 changes
-
-📄 KB Documents Regenerated: 10 files
-- BUSINESS.md: 4 files
-- TECHNICAL.md: 4 files
-- Architecture: 2 files
-- OVERVIEW.md: 1 file
+📄 KB Documents Regenerated: 3 files
+- BUSINESS.md
+- TECHNICAL.md
+- OVERVIEW.md
 
 ⚠️  Conflicts Resolved: 7
 (All resolved chronologically)
@@ -280,9 +207,9 @@ Next consolidation will process changes after 2025-10-29 15:30:00.
                                         ↓
                                     (accumulate)
                                         ↓
-/consolidate-kb → kb-consolidator → docs/kb/{SERVICE}_BUSINESS.md
-                                  → docs/kb/{SERVICE}_TECHNICAL.md
-                                  → docs/rules/OVERVIEW.md
+/consolidate-kb → kb-consolidator → docs/kb/BUSINESS.md
+                                  → docs/kb/TECHNICAL.md
+                                  → docs/kb/OVERVIEW.md
 ```
 
 ---

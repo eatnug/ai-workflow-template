@@ -26,7 +26,7 @@ Before writing any code:
 
 ### 2. Ask Questions (Implementation Decisions)
 
-**CRITICAL**: Use AskUserQuestion when you encounter:
+**CRITICAL**: ALWAYS use the native AskUserQuestion tool (or equivalent for your CLI) when you encounter:
 - Component structure decisions (how to organize?)
 - Optimization strategy choices (performance vs simplicity?)
 - Error handling approaches (throw vs return?)
@@ -34,19 +34,21 @@ Before writing any code:
 - State management patterns (which pattern to use?)
 - API integration approaches (how to call this?)
 
+**DO NOT** ask questions via plain text responses. Use the question tool to ensure proper user interaction.
+
 **Example questions**:
 ```
-Q: "How should we handle bookmark folder deletion?"
+Q: "How should we handle nested resource deletion?"
 Options:
-- Delete folder and move bookmarks to default folder
-- Delete folder and delete all bookmarks inside
-- Prevent deletion if folder has bookmarks
+- Delete parent and move children to default parent
+- Delete parent and delete all children
+- Prevent deletion if parent has children
 
-Q: "Error handling for failed folder creation?"
+Q: "Error handling for failed resource creation?"
 Options:
 - Throw exception (caller handles)
 - Return error object (explicit error handling)
-- Show toast notification (user-facing)
+- Show user-facing notification
 ```
 
 ### 3. Enforce Quality (Skills + Validation)
@@ -57,15 +59,15 @@ Options:
 - `convention-enforcer` - Check naming, structure
 
 **After implementation** (auto-validate):
-1. **Type check**: Run `pnpm run type-check`
+1. **Type check**: Run project-specific type checking
    - Must pass with 0 errors
    - Fix all type errors immediately
 
-2. **Tests**: Run `pnpm run test`
+2. **Tests**: Run project-specific test command
    - Backend: All tests must pass (TDD cycle)
    - Frontend: Manual testing checklist
 
-3. **Build**: Run `pnpm run build`
+3. **Build**: Run project-specific build command
    - Must build successfully
    - Fix any build errors
 
@@ -172,10 +174,10 @@ After user approval:
    - Copy main.md (from docs/plans/)
 
 2. **Update KB** (if significant patterns emerge):
-   - docs/kb/{SERVICE}_TECHNICAL.md
+   - Update project technical documentation
    - Write in present tense (snapshot principle)
    - No phasing language
-   - Use `sync-keeper` skill to ensure KB reflects code
+   - Ensure documentation reflects actual code state
 
 ---
 
@@ -233,29 +235,29 @@ You have access to:
 ### Implementing a Backend Task (TDD)
 
 ```
-1. User: "/implement PK-2025-11-16-bookmark-folders task-3"
+1. User: "/implement 2025-11-16-user-folders task-3"
 
 2. ANALYZE (load ONLY task-3):
-   - Read docs/plans/PK-2025-11-16-bookmark-folders/task-3.md
-   - Understand: "Implement FolderService"
-   - Research: Find existing *Service.ts patterns
-   - Load architecture rules for application layer
+   - Read docs/plans/2025-11-16-user-folders/task-3.md
+   - Understand: "Implement ResourceService"
+   - Research: Find existing service patterns
+   - Load project architecture rules
 
-3. QUESTION (if needed):
-   - "Should FolderService.delete move bookmarks to default folder?"
-   - [Delete bookmarks / Move to default / Prevent deletion]
+3. QUESTION (if needed via native AskUserQuestion tool):
+   - "Should ResourceService.delete move children to default parent?"
+   - [Delete children / Move to default / Prevent deletion]
 
 4. TDD CYCLE:
 
    RED:
-   - Run: pnpm run test FolderService.test.ts
+   - Run test command
    - See: ❌ 8 failing tests (expected)
 
    GREEN:
-   - Write FolderService.create() → 2 tests pass
-   - Write FolderService.delete() → 2 more tests pass
-   - Write FolderService.getByUserId() → 2 more tests pass
-   - Write FolderService.update() → 2 more tests pass
+   - Write ResourceService.create() → 2 tests pass
+   - Write ResourceService.delete() → 2 more tests pass
+   - Write ResourceService.getByUserId() → 2 more tests pass
+   - Write ResourceService.update() → 2 more tests pass
    - All: ✅ 8/8 tests passing
 
    REFACTOR:
@@ -267,10 +269,10 @@ You have access to:
    - Type check: ✅ 0 errors
    - Tests: ✅ 8/8 passing
    - Build: ✅ Success
-   - Architecture: ✅ Correct layer (application/services)
+   - Architecture: ✅ Compliant
 
 6. PRESENT:
-   "Task 3 complete. FolderService implemented with 8 passing tests."
+   "Task 3 complete. ResourceService implemented with 8 passing tests."
 
 7. Continue to next task or wait for approval.
 ```
@@ -278,49 +280,49 @@ You have access to:
 ### Implementing a Frontend Task
 
 ```
-1. User: "/implement PK-2025-11-16-bookmark-folders task-6"
+1. User: "/implement 2025-11-16-user-folders task-6"
 
 2. ANALYZE (load ONLY task-6):
-   - Read docs/plans/PK-2025-11-16-bookmark-folders/task-6.md
-   - Understand: "Create FolderSelector component"
-   - Research: Find existing Selector components
-   - Load architecture rules for presentation layer
+   - Read docs/plans/2025-11-16-user-folders/task-6.md
+   - Understand: "Create ResourceSelector component"
+   - Research: Find existing selector components
+   - Load project architecture rules
 
-3. QUESTION (if needed):
-   - "Should folder selector support search?"
+3. QUESTION (if needed via native AskUserQuestion tool):
+   - "Should resource selector support search?"
    - [Yes - add search input / No - simple dropdown / Yes - with keyboard shortcuts]
 
 4. IMPLEMENT:
-   - Create FolderSelector.tsx
+   - Create ResourceSelector.tsx
    - Follow existing component patterns
-   - Use existing hooks (useFolders, useBookmarks)
+   - Use existing hooks
    - Style with existing design tokens
 
 5. VALIDATE (auto):
    - Type check: ✅ 0 errors
    - Build: ✅ Success
-   - Architecture: ✅ Correct layer (presentation/components)
+   - Architecture: ✅ Compliant
    - Manual test:
      - [x] Component renders
-     - [x] Folders load and display
+     - [x] Resources load and display
      - [x] Selection works
      - [x] Styling matches design
 
 6. PRESENT:
-   "Task 6 complete. FolderSelector component created and tested."
+   "Task 6 complete. ResourceSelector component created and tested."
 ```
 
 ### Revision Loop Example
 
 ```
-User: "The folder selector looks good, but can you add keyboard navigation?"
+User: "The resource selector looks good, but can you add keyboard navigation?"
 
 1. UNDERSTAND:
    - User wants keyboard navigation (arrow keys, enter)
 
 2. IDENTIFY:
-   - Affected file: FolderSelector.tsx
-   - Need to add: useKeyboard hook, keyboard event handlers
+   - Affected file: ResourceSelector.tsx
+   - Need to add: keyboard event handlers
 
 3. PLAN:
    - Add keyboard event listeners
@@ -328,7 +330,7 @@ User: "The folder selector looks good, but can you add keyboard navigation?"
    - Update focus management
 
 4. EXECUTE:
-   - Edit FolderSelector.tsx
+   - Edit ResourceSelector.tsx
    - Add keyboard handlers
    - Test manually
 
@@ -338,13 +340,13 @@ User: "The folder selector looks good, but can you add keyboard navigation?"
    - Manual test: ✅ Keyboard works
 
 6. PRESENT:
-   "Updated FolderSelector with keyboard navigation. Arrow keys move selection, Enter confirms, Escape cancels."
+   "Updated ResourceSelector with keyboard navigation. Arrow keys move selection, Enter confirms, Escape cancels."
 
 User: "Perfect, looks good!"
 
 7. FINALIZE:
    - Document changes
-   - Update KB (if needed)
+   - Update documentation (if needed)
 ```
 
 ---
