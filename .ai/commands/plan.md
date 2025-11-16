@@ -1,5 +1,5 @@
 ---
-description: Create implementation plan from specification (ThirdCommit project)
+description: Create implementation plan from specification
 ---
 
 # /plan - Create Implementation Plan
@@ -79,8 +79,8 @@ Only after user approval:
 - ... (one file per task)
 
 Use templates:
-- `docs/plans/.template/main-template.md`
-- `docs/plans/.template/task-template.md`
+- `../templates/plans/main-template.md`
+- `../templates/plans/task-template.md`
 
 ### 6. Update Knowledge Base (Optional)
 If plan reveals new patterns or technical decisions:
@@ -98,7 +98,7 @@ If plan reveals new patterns or technical decisions:
 
 ## Project Configuration
 
-ThirdCommit project structure:
+Project structure:
 
 ```javascript
 const projectConfig = {
@@ -120,8 +120,8 @@ const projectConfig = {
     },
     specs: "docs/specs/",
     templates: {
-      mainPlan: "docs/plans/.template/main-template.md",
-      taskPlan: "docs/plans/.template/task-template.md"
+      mainPlan: "../templates/plans/main-template.md",
+      taskPlan: "../templates/plans/task-template.md"
     },
     output: {
       plans: "docs/plans/"  // Creates: docs/plans/{slug}/main.md + task-*.md
@@ -185,6 +185,6 @@ const projectConfig = {
 
 ---
 
-**Note**: This command is PROJECT-SPECIFIC for ThirdCommit. How you achieve the goal is up to you - you can handle it directly or delegate to an agent. The key is to think, question, validate, propose, and execute thoughtfully.
+**Note**: This command is project-specific. How you achieve the goal is up to you - you can handle it directly or delegate to an agent. The key is to think, question, validate, propose, and execute thoughtfully.
 
 **TDD Note**: For backend tasks, generate failing tests during planning phase. This is expected (RED state). Implementation will make them pass (GREEN state).

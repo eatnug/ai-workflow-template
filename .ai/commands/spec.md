@@ -1,5 +1,5 @@
 ---
-description: Create specification document for new feature (ThirdCommit project)
+description: Create specification document for new feature
 ---
 
 # /spec - Create Feature Specification
@@ -58,7 +58,7 @@ Show the user your analysis:
 
 ### 5. Write Specification (Execute)
 Only after user approval:
-- Use template: docs/specs/.template/spec-template.md
+- Use template: ../templates/specs/spec-template.md
 - Include all gathered context
 - Document decisions made
 - Define clear success criteria
@@ -87,7 +87,7 @@ If this spec reveals new patterns or decisions:
 
 ## Project Configuration
 
-ThirdCommit project structure:
+Project structure:
 
 ```javascript
 const projectConfig = {
@@ -103,8 +103,8 @@ const projectConfig = {
       business: "docs/kb/{SERVICE}_BUSINESS.md"  // {SERVICE} = PK, MM, PLC, BLOG
     },
     templates: {
-      spec: "docs/specs/.template/spec-template.md",
-      uiRequirements: "docs/specs/ui-requirements/.template/ui-requirements-template.md"
+      spec: "../templates/specs/spec-template.md",
+      uiRequirements: "../templates/specs/ui-requirements-template.md"
     },
     output: {
       specs: "docs/specs/",
@@ -148,4 +148,4 @@ const projectConfig = {
 
 ---
 
-**Note**: This command is PROJECT-SPECIFIC for ThirdCommit. How you achieve the goal is up to you - you can handle it directly or delegate to an agent. The key is to think, question, validate, propose, and execute thoughtfully.
+**Note**: This command is project-specific. How you achieve the goal is up to you - you can handle it directly or delegate to an agent. The key is to think, question, validate, propose, and execute thoughtfully.

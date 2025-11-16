@@ -1,5 +1,5 @@
 ---
-description: Verify implementation: Run tests + check spec compliance + validate architecture (ThirdCommit project)
+description: Verify implementation: Run tests + check spec compliance + validate architecture
 ---
 
 # /validate Command

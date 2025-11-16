@@ -1,5 +1,5 @@
 ---
-description: Execute implementation with TDD, auto-validation, and revision loop (ThirdCommit project)
+description: Execute implementation with TDD, auto-validation, and revision loop
 ---
 
 # /implement - Execute Implementation
@@ -132,7 +132,7 @@ When user approves:
 
 ## Project Configuration
 
-ThirdCommit project structure:
+Project structure:
 
 ```javascript
 const projectConfig = {
@@ -275,7 +275,7 @@ Please review and provide feedback.
 
 ---
 
-**Note**: This command is PROJECT-SPECIFIC for ThirdCommit. How you achieve the goal is up to you - you can handle it directly or delegate to an agent. The key is to:
+**Note**: This command is project-specific. How you achieve the goal is up to you - you can handle it directly or delegate to an agent. The key is to:
 1. Load ONE task at a time (context isolation)
 2. Think and question during implementation
 3. Validate continuously

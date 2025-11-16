@@ -88,6 +88,12 @@ apply_claude() {
     echo -e "  ${GREEN}✓${NC} $filename.md → .claude/skills/$filename/SKILL.md"
   done
 
+  # Templates
+  echo -e "\n${BLUE}📄 Templates:${NC}"
+  mkdir -p .claude/templates
+  cp -r .ai/templates/* .claude/templates/
+  echo -e "  ${GREEN}✓${NC} templates/ → .claude/templates/"
+
   echo -e "\n${GREEN}✅ Successfully applied to .claude/${NC}\n"
 }
 
@@ -102,6 +108,12 @@ apply_gemini() {
     md_to_toml "$file" > ".gemini/commands/$filename.toml"
     echo -e "  ${GREEN}✓${NC} $filename.md → .gemini/commands/$filename.toml"
   done
+
+  # Templates
+  echo -e "\n${BLUE}📄 Templates:${NC}"
+  mkdir -p .gemini/templates
+  cp -r .ai/templates/* .gemini/templates/
+  echo -e "  ${GREEN}✓${NC} templates/ → .gemini/templates/"
 
   echo -e "\n${YELLOW}ℹ️  Note: Gemini CLI doesn't officially support agents/skills${NC}"
   echo -e "${GREEN}✅ Successfully applied to .gemini/${NC}\n"
@@ -119,6 +131,13 @@ apply_codex() {
     cp "$file" "$codex_dir/$filename"
     echo -e "  ${GREEN}✓${NC} $filename → ~/.codex/prompts/$filename"
   done
+
+  # Templates
+  codex_templates_dir="$HOME/.codex/templates"
+  echo -e "\n${BLUE}📄 Templates:${NC}"
+  mkdir -p "$codex_templates_dir"
+  cp -r .ai/templates/* "$codex_templates_dir/"
+  echo -e "  ${GREEN}✓${NC} templates/ → ~/.codex/templates/"
 
   echo -e "\n${YELLOW}ℹ️  Note: For agents, create AGENTS.md at your project root${NC}"
   echo -e "${GREEN}✅ Successfully applied to ~/.codex/prompts/${NC}\n"

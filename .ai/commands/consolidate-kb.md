@@ -1,5 +1,5 @@
 ---
-description: Phase 4: Consolidate changes into KB to update knowledge base (ThirdCommit project)
+description: Phase 4: Consolidate changes into KB to update knowledge base
 ---
 
 # /consolidate-kb Command
